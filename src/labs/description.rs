@@ -92,6 +92,9 @@ impl Feature {
             Self::ParakeetUltra => {
                 "Offer Parakeet Ultra, a tuned Parakeet v3 from Moondream, in the speech model list"
             }
+            Self::MixedLanguageDictation => {
+                "When Cohere Transcribe 2 or 2 Nano starts in one language, it can drop a later sentence in another (English, then Arabic) or spell it in Latin letters. Transcribe that speech again on its own and put it back in place. Dictations in Latin letters with pauses also decode their longer stretches once more"
+            }
             Self::StandaloneSpecialKeys if cfg!(target_os = "windows") => {
                 "Use Insert, Home, End, Page Up, or Page Down as a shortcut by itself"
             }

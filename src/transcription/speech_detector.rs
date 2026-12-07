@@ -162,6 +162,30 @@ pub(crate) fn speech_bounds(samples: &[f32]) -> Option<Range<usize>> {
     }
 }
 
+/// Each stretch of speech in 16 kHz mono `samples`, as sample ranges in
+/// order, clamped to the clip; `None` when the detector is not available.
+/// The ranges are Silero's own segments, which already carry its
+/// `speech_pad_ms`.
+pub(crate) fn speech_spans(samples: &[f32]) -> Option<Vec<Range<usize>>> {
+    #[cfg(test)]
+    {
+        let _ = samples;
+        None
+    }
+    #[cfg(not(test))]
+    {
+        let len = samples.len();
+        let clamp = |at: i64| usize::try_from(at.max(0)).unwrap_or(usize::MAX).min(len);
+        Some(
+            heard(samples)?
+                .iter()
+                .map(|segment| clamp(segment.start_sample)..clamp(segment.end_sample))
+                .filter(|span| span.start < span.end)
+                .collect(),
+        )
+    }
+}
+
 /// The span of `segments`, each a first speech sample and the first sample
 /// after it, in a clip of `len` samples; clamped to the clip.
 fn bounds(segments: impl Iterator<Item = (i64, i64)>, len: usize) -> Option<Range<usize>> {

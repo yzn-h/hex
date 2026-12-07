@@ -473,9 +473,13 @@ fn contributed_options_are_labs_toggles_off_by_default() {
         "lab-spoken-symbols",
         "lab-caps-lock-dictation",
         "lab-copy-dictation-audio",
+        "lab-mixed-language-dictation",
     ] {
         assert!(rt.find(row).is_some(), "Labs lacks {row}");
     }
+    assert!(!rt.state.settings.labs.mixed_language_dictation);
+    tap_lab(&mut rt, "lab-mixed-language-dictation");
+    assert!(rt.state.settings.labs.mixed_language_dictation);
     assert!(!rt.state.settings.labs.spoken_formatting);
     tap_lab(&mut rt, "lab-spoken-formatting");
     assert!(rt.state.settings.labs.spoken_formatting);

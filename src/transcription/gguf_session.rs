@@ -512,7 +512,41 @@ impl OfflineGgufSession {
         samples: &[f32],
         options: &transcribe_cpp::RunOptions,
     ) -> transcribe_cpp::Result<transcribe_cpp::Transcript> {
+        if self.recovers_mixed_language() {
+            return self.run_recovering(samples, options);
+        }
         self.run_as(samples, options, RunKind::Transcript)
+    }
+
+    /// Labs › Mixed-language dictation: whether a transcript run decodes the
+    /// speech in a second language it lost again. Only Cohere Transcribe 2
+    /// (`cohere_v2`) is measured to drop such a sentence or spell it in Latin
+    /// letters, and to time its words finely enough to show where
+    /// (`mixed_language`).
+    fn recovers_mixed_language(&self) -> bool {
+        self.architecture == "cohere_v2" && crate::labs::mixed_language_dictation()
+    }
+
+    /// [`Self::run`] with word times, then the speech it dropped or spelled
+    /// in Latin decoded again and put back in place
+    /// (`mixed_language::recover`). The
+    /// transcript keeps only the timings `options` asked for.
+    fn run_recovering(
+        &mut self,
+        samples: &[f32],
+        options: &transcribe_cpp::RunOptions,
+    ) -> transcribe_cpp::Result<transcribe_cpp::Transcript> {
+        use crate::transcription::mixed_language;
+        let worded = mixed_language::worded(options);
+        let mut transcript = self.run_as(samples, &worded, RunKind::Transcript)?;
+        let speech = mixed_language::words_time_the_text(&transcript)
+            .then(|| crate::transcription::speech_detector::speech_spans(samples))
+            .flatten();
+        mixed_language::recover(samples, &mut transcript, speech, |piece| {
+            self.run_as(piece, &worded, RunKind::Transcript)
+        })?;
+        mixed_language::keep_timings(&mut transcript, options.timestamps);
+        Ok(transcript)
     }
 
     /// Runs `samples` exactly like [`Self::run`], but without adding the

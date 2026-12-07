@@ -191,6 +191,9 @@ pub struct LabsSettings {
     pub benchmark_details: bool,
     /// Parakeet Ultra joins the Local transcription picker (issue 648).
     pub parakeet_ultra: bool,
+    /// Cohere Transcribe 2 decodes again the speech a run skipped, such as
+    /// an Arabic sentence after English (`transcription::mixed_language`).
+    pub mixed_language_dictation: bool,
     /// Menu, Pause, and Scroll Lock may be shortcut keys (Linux, issue 767).
     pub standalone_special_keys: bool,
     pub history_stats: bool,
@@ -618,6 +621,7 @@ impl Default for LabsSettings {
             double_tap_modifiers: false,
             benchmark_details: false,
             parakeet_ultra: false,
+            mixed_language_dictation: false,
             standalone_special_keys: false,
             history_stats: false,
             history_stats_strip: false,

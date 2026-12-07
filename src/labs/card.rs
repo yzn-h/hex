@@ -39,6 +39,7 @@ impl Feature {
             Self::DoubleTapModifiers => "Double-tap Option, Command, or Globe",
             Self::BenchmarkDetails => "Model test details",
             Self::ParakeetUltra => "Parakeet Ultra",
+            Self::MixedLanguageDictation => "Mixed-language dictation",
             Self::StandaloneSpecialKeys => "Special keys alone",
             Self::HistoryStats => "Dictation stats",
             Self::HistoryStatsStrip => "Stats on History",
@@ -205,6 +206,9 @@ impl Feature {
             }
             Self::ParakeetUltra => {
                 "Offer Parakeet Ultra, a tuned Parakeet v3 from Moondream, in the speech model list"
+            }
+            Self::MixedLanguageDictation => {
+                "Cohere Transcribe 2 transcribes again a sentence in your other language it skipped or spelled in Latin letters"
             }
             Self::StandaloneSpecialKeys if cfg!(target_os = "windows") => {
                 "Use Insert, Home, End, Page Up, or Page Down as a shortcut by itself"

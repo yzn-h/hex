@@ -313,6 +313,12 @@ pub fn parakeet_ultra() -> bool {
     feature_on(Feature::ParakeetUltra)
 }
 
+/// Labs › Mixed-language dictation: a Cohere Transcribe 2 run decodes again
+/// the speech it skipped (read as each run starts).
+pub fn mixed_language_dictation() -> bool {
+    feature_on(Feature::MixedLanguageDictation)
+}
+
 /// Labs › Dictation stats: History's summary of retained dictations, the
 /// daily rollup that outlives retention, and `hex history stats` (read as
 /// each entry is recorded, when the History pane reloads, and when the

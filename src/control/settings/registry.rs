@@ -594,6 +594,11 @@ pub(super) const KEYS: &[Key] = &[
         "Labs: Parakeet Ultra, Moondream's post-trained Parakeet v3, in the Local transcription picker; stays on while it is the dictation model",
     ),
     key(
+        "labs.mixed_language_dictation",
+        Kind::Bool,
+        "Labs: Cohere Transcribe 2 and 2 Nano transcribe again, on its own, speech a run skipped (a sentence in a second language) and put it back in place",
+    ),
+    key(
         "labs.standalone_special_keys",
         Kind::Bool,
         "Labs: shortcuts may use Menu, Pause, or Scroll Lock, alone or with modifiers (Linux); off puts such a shortcut back to its default",

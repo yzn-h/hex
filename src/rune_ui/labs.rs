@@ -968,6 +968,7 @@ fn rows(ui: &Ui) -> Vec<Row> {
             ..ultra
         }
     });
+    rows.push(row(Feature::MixedLanguageDictation, None));
     if caps.share_shortcut {
         rows.push(row(Feature::ShareShortcut, Some(&KEYBOARD)));
     }
@@ -1104,6 +1105,7 @@ fn row_key(lab: Lab) -> &'static str {
         Feature::DoubleTapModifiers => "lab-double-tap-modifiers",
         Feature::BenchmarkDetails => "lab-benchmark-details",
         Feature::ParakeetUltra => "lab-parakeet-ultra",
+        Feature::MixedLanguageDictation => "lab-mixed-language-dictation",
         Feature::StandaloneSpecialKeys => "lab-special-keys",
         Feature::HistoryStats => "lab-history-stats",
         Feature::HistoryStatsStrip => "lab-history-stats-strip",

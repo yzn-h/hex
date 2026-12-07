@@ -364,6 +364,19 @@
       "title": "Parakeet Ultra"
     },
     {
+      "added": "2026-12-07",
+      "group": "models",
+      "groupTitle": "Models",
+      "id": "mixed-language-dictation",
+      "oses": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "summary": "Cohere Transcribe 2 transcribes again a sentence in your other language it skipped or spelled in Latin letters",
+      "title": "Mixed-language dictation"
+    },
+    {
       "added": "2026-11-01",
       "group": "shortcuts",
       "groupTitle": "Shortcuts",
