@@ -28,6 +28,8 @@ pub(crate) mod local_transcriber;
 pub(crate) mod mixed_language;
 pub(crate) mod model_benchmarks;
 pub(crate) mod model_details;
+#[cfg(target_os = "macos")]
+pub(crate) mod model_pages;
 pub(crate) mod models;
 pub(crate) mod other_model;
 pub(crate) mod pause_segmenter;

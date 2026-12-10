@@ -938,7 +938,7 @@ impl Recording {
         self.intentional = true;
         #[cfg(target_os = "macos")]
         {
-            self.begin_apple_warmth();
+            self.begin_warmth();
             self.environment.activate(&mut self.suppression_reports);
         }
         #[cfg(target_os = "linux")]
@@ -948,14 +948,16 @@ impl Recording {
         true
     }
 
-    /// Starts keeping Apple's on-device model loaded for this recording, once
-    /// it is intentional. Only the app's own capture has a recording
-    /// environment, so tests and resamplers never prewarm the model.
+    /// Warms the models this recording uses, once it is intentional: reads
+    /// the speech model back into memory if macOS dropped it while idle, and
+    /// keeps Apple's on-device model loaded. Only the app's own capture has a
+    /// recording environment, so tests and resamplers never prewarm either.
     #[cfg(target_os = "macos")]
-    fn begin_apple_warmth(&mut self) {
+    fn begin_warmth(&mut self) {
         if self.apple_warmth.is_none()
             && !matches!(self.environment, RecordingEnvironmentState::Disabled)
         {
+            crate::transcription::model_pages::read_back_held();
             self.apple_warmth = crate::dictation::apple_cleanup::warmth::Warmth::begin();
         }
     }
@@ -1217,7 +1219,7 @@ impl DictationCapture {
             // Like the environment, the prewarm waits for intent: a tap or
             // chord that never holds loads no model.
             if intentional {
-                recording.begin_apple_warmth();
+                recording.begin_warmth();
             }
         }
         recording.pre_press = crate::audio::duration_for_frames(pre_roll, self.sample_rate);
